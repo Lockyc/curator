@@ -22,8 +22,9 @@ lost among the others.
 [latest release](https://github.com/lockyc/curator/releases/latest), unzip, and move
 `curator.app` to `/Applications`. Releases are signed and notarized.
 
-**Or build from source** into `~/.curator` (needs Rust and the Xcode Command Line Tools); this
-also seeds your config, and re-running it rebuilds from the latest source:
+**Or build from source** (needs Rust and the Xcode Command Line Tools): this keeps a source clone in
+`~/.curator`, installs `curator.app` to `/Applications` and seeds your config; re-running it
+rebuilds from the latest source:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/lockyc/curator/main/install.sh | bash
