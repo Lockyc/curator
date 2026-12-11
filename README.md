@@ -2,76 +2,43 @@
 
 # curator
 
-[![Release](https://img.shields.io/github/v/release/lockyc/curator?sort=semver&label=release)](https://github.com/lockyc/curator/releases/latest)
-![Platform](https://img.shields.io/badge/platform-macOS-555)
-![Rust](https://img.shields.io/badge/rust-CE412B?logo=rust&logoColor=white)
-![Tauri](https://img.shields.io/badge/Tauri%20v2-24C8DB?logo=tauri&logoColor=white)
-[![License](https://img.shields.io/github/license/lockyc/curator)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/lockyc/curator?sort=semver&label=release)](https://github.com/lockyc/curator/releases/latest) ![Platform](https://img.shields.io/badge/platform-macOS-555) ![Rust](https://img.shields.io/badge/rust-CE412B?logo=rust&logoColor=white) ![Tauri](https://img.shields.io/badge/Tauri%20v2-24C8DB?logo=tauri&logoColor=white) [![License](https://img.shields.io/github/license/lockyc/curator)](LICENSE)
 
-A home for the browser tabs you can't afford to lose — the webmail, chat and dashboards you keep
-open all day — where nothing else can bury them. You list those tabs in a config file; curator
-keeps each one in a sidebar, signed in, and sends every other link to your normal browser, so the
-set never fills with clutter. Firefox's pinned tabs come closest, but the pinned window itself gets
-lost among the others.
+A home for the browser tabs you can't afford to lose — the webmail, chat and dashboards you keep open all day — where nothing else can bury them. You list those tabs in a config file; curator keeps each one in a sidebar, signed in, and sends every other link to your normal browser, so the set never fills with clutter. Firefox's pinned tabs come closest, but the pinned window itself gets lost among the others.
 
 ![curator window showing grouped keeper tabs in the sidebar](docs/screenshots/sidebar.png)
 
 ## Install
 
-**Download:** grab `curator-<version>-macos.zip` from the
-[latest release](https://github.com/lockyc/curator/releases/latest), unzip, and move
-`curator.app` to `/Applications`. Releases are signed and notarized.
+**Download:** grab `curator-<version>-macos.zip` from the [latest release](https://github.com/lockyc/curator/releases/latest), unzip, and move `curator.app` to `/Applications`. Releases are signed and notarized.
 
-**Or build from source** (needs Rust and the Xcode Command Line Tools): this keeps a source clone in
-`~/.curator`, installs `curator.app` to `/Applications` and seeds your config; re-running it
-rebuilds from the latest source:
+**Or build from source** (needs Rust and the Xcode Command Line Tools): this keeps a source clone in `~/.curator`, installs `curator.app` to `/Applications` and seeds your config; re-running it rebuilds from the latest source:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/lockyc/curator/main/install.sh | bash
 ```
 
-curator updates itself: on launch, every 6 hours, and from **curator ▸ Check for Updates…**, an
-*Update available* bar offers **Update & Relaunch**. Nothing installs without your approval, and
-each update's signature is checked first.
+curator updates itself: on launch, every 6 hours, and from **curator ▸ Check for Updates…**, an *Update available* bar offers **Update & Relaunch**. Nothing installs without your approval, and each update's signature is checked first.
 
 ## First run
 
-Launch curator with no config and its home screen offers **Create a starter config**, which
-writes a minimal one to `~/.config/curator/config.toml` (never over an existing file). For the
-fuller two-window example, copy [`examples/config.toml`](examples/config.toml) there instead.
-Edit the file and save: the sidebar reloads, and a malformed file keeps the last good config
-running with an error banner. **Config ▸ Edit Config** opens it.
+Launch curator with no config and its home screen offers **Create a starter config**, which writes a minimal one to `~/.config/curator/config.toml` (never over an existing file). For the fuller two-window example, copy [`examples/config.toml`](examples/config.toml) there instead. Edit the file and save: the sidebar reloads, and a malformed file keeps the last good config running with an error banner. **Config ▸ Edit Config** opens it.
 
 ## Features
 
-- **The config is the source of truth.** Each `[[window]]` opens a window of loose tabs and named
-  groups. There is no in-app pin or unpin; you curate by editing the file.
-- **Keeper tabs are home bases.** Wander within a session, then snap a tab back to its URL with ⌂
-  (or by re-clicking it); every tab also resets on restart.
-- **Outside links escape** to your default browser, leaving the tab where it was; links within
-  the tab's own site stay in it. ⌘-click or middle-click opens any link outside.
-- **Logins persist, and can be shared or kept apart.** Every tab shares one login store by
-  default, so one sign-in covers a provider's related services. Give tabs a `session` name to
-  separate accounts, or reuse one to share a login across windows.
-- **Live tabs.** A `load_on_open` tab loads at launch, stays live in the background, fires
-  native banners and rolls its unread count into the Dock badge. Other tabs stay lazy and quiet
-  until you open them; the row's green dot unloads one.
-- **Unread badges** come from the service's own badge count, a count in the page title, or a
-  delivered notification. `unread = "count"` ignores a service's always-on "something is unread"
-  marker (Discord's `•`), and `unread = "off"` silences a tab.
-- **Windows** — **Window ▸ New Window…** (⌥⌘N) adds one, right-clicking a window's banner edits or
-  deletes it, and a window with `open_on_start = false` waits in the **Window** menu. Closing the
-  last open window quits curator.
-- **Pop a tab out** (**⌘⇧O**) into its own window; the login survives, and closing the window
-  returns the tab.
-- **The sidebar** — search (**⌘⇧F**), collapse (**⌃⌘S**), ◀ ▶ ⟳ ⌂, a downloads list, and link
-  destinations shown on hover. **⌘⇧[** / **⌘⇧]** cycle the loaded tabs and **⌘1–⌘9** jump to one.
+- **The config is the source of truth.** Each `[[window]]` opens a window of loose tabs and named groups. There is no in-app pin or unpin; you curate by editing the file.
+- **Keeper tabs are home bases.** Wander within a session, then snap a tab back to its URL with ⌂ (or by re-clicking it); every tab also resets on restart.
+- **Outside links escape** to your default browser, leaving the tab where it was; links within the tab's own site stay in it. ⌘-click or middle-click opens any link outside.
+- **Logins persist, and can be shared or kept apart.** Every tab shares one login store by default, so one sign-in covers a provider's related services. Give tabs a `session` name to separate accounts, or reuse one to share a login across windows.
+- **Live tabs.** A `load_on_open` tab loads at launch, stays live in the background, fires native banners and rolls its unread count into the Dock badge. Other tabs stay lazy and quiet until you open them; the row's green dot unloads one.
+- **Unread badges** come from the service's own badge count, a count in the page title, or a delivered notification. `unread = "count"` ignores a service's always-on "something is unread" marker (Discord's `•`), and `unread = "off"` silences a tab.
+- **Windows** — **Window ▸ New Window…** (⌥⌘N) adds one, right-clicking a window's banner edits or deletes it, and a window with `open_on_start = false` waits in the **Window** menu. Closing the last open window quits curator.
+- **Pop a tab out** (**⌘⇧O**) into its own window; the login survives, and closing the window returns the tab.
+- **The sidebar** — search (**⌘⇧F**), collapse (**⌃⌘S**), ◀ ▶ ⟳ ⌂, a downloads list, and link destinations shown on hover. **⌘⇧[** / **⌘⇧]** cycle the loaded tabs and **⌘1–⌘9** jump to one.
 
 ## Configuration
 
-`~/.config/curator/config.toml` (or the file `CURATOR_CONFIG` names). Loose tabs render first,
-then each group. Common setups — several accounts of one web app, a notification hub, an
-operator console, self-signed hosts — are in [docs/recipes.md](docs/recipes.md).
+`~/.config/curator/config.toml` (or the file `CURATOR_CONFIG` names). Loose tabs render first, then each group. Common setups — several accounts of one web app, a notification hub, an operator console, self-signed hosts — are in [docs/recipes.md](docs/recipes.md).
 
 ```toml
 [[window]]
@@ -144,15 +111,11 @@ title = "Comms"
 | `name` | *required* | Section header in the sidebar; unique within its window. Holds `[[window.group.tab]]`s. |
 | `session` | inherited from window | Default login store for this group's tabs. **Cascades.** |
 
-The app binary, `/Applications/curator.app/Contents/MacOS/curator`, doubles as a config tool:
-`curator validate [path]` prints the resolved windows and tabs, each tab's session and any
-warnings, and `curator fmt [--check] [path]` rewrites a config in house style.
+The app binary, `/Applications/curator.app/Contents/MacOS/curator`, doubles as a config tool: `curator validate [path]` prints the resolved windows and tabs, each tab's session and any warnings, and `curator fmt [--check] [path]` rewrites a config in house style.
 
 ## Limits
 
-curator renders with WKWebView (Safari's engine), so browser extensions are not available. A
-popped-out tab reloads from its URL, so in-page state (scroll position, unsent form input)
-doesn't carry across.
+curator renders with WKWebView (Safari's engine), so browser extensions are not available. A popped-out tab reloads from its URL, so in-page state (scroll position, unsent form input) doesn't carry across.
 
 ## Status
 
@@ -160,10 +123,7 @@ In use, `0.x`. What's next: [docs/FOLLOWUPS.md](docs/FOLLOWUPS.md).
 
 ## Related
 
-curator's siblings share its sidebar, config and app shell:
-[warden](https://github.com/lockyc/warden) — terminals,
-[lector](https://github.com/lockyc/lector) — local doc sites,
-[flotilla](https://github.com/lockyc/flotilla) — document workspaces.
+curator's siblings share its sidebar, config and app shell: [warden](https://github.com/lockyc/warden) — terminals, [lector](https://github.com/lockyc/lector) — local doc sites, [flotilla](https://github.com/lockyc/flotilla) — document workspaces.
 
 ## Development
 
@@ -177,10 +137,7 @@ just gate     # the full pre-merge gate
 just install  # build, install to /Applications, and relaunch
 ```
 
-curator builds on three pinned shared crates — [chrome-core](https://github.com/lockyc/chrome-core)
-(the sidebar), [config-core](https://github.com/lockyc/config-core) (config primitives) and
-[shell-core](https://github.com/lockyc/shell-core) (app shell and release tooling). Working
-against a local checkout of one, and the release process: [CLAUDE.md](CLAUDE.md).
+curator builds on three pinned shared crates — [chrome-core](https://github.com/lockyc/chrome-core) (the sidebar), [config-core](https://github.com/lockyc/config-core) (config primitives) and [shell-core](https://github.com/lockyc/shell-core) (app shell and release tooling). Working against a local checkout of one, and the release process: [CLAUDE.md](CLAUDE.md).
 
 ## License
 
