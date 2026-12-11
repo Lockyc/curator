@@ -113,10 +113,6 @@ pub struct CuratorWindow {
     /// `open_on_start`, which gates whether the window opens at launch at all.
     #[serde(default)]
     pub open_on_launch: bool,
-    /// Loose (ungrouped) tabs. They render in a leading headerless section, before any group.
-    /// A window can mix loose tabs and groups, or use only loose tabs.
-    #[serde(default, rename = "tab")]
-    pub tabs: Vec<Tab>,
 }
 
 /// How much of a service's unread reporting a tab is badged from. Some services mark "unread
@@ -243,7 +239,7 @@ pub fn parse_and_validate(src: &str) -> Result<(Config, Vec<Warning>), ConfigErr
             }
             Ok(())
         };
-        for tab in &w.extra.tabs {
+        for tab in &w.tabs {
             check_tab(tab)?;
         }
         for group in &w.groups {
@@ -330,7 +326,9 @@ impl WindowTabs for WindowConfig {
         // Loose tabs (group `None`) first, then each group's tabs (group `Some(name)`), all in
         // file order, sharing one url-label dedup map so duplicate URLs across the window still
         // get distinct labels.
-        let entries = self.extra.tabs.iter().map(|t| (t, None)).chain(
+        // Loose (ungrouped) tabs, config-core's `Window::tabs`, render in a leading headerless
+        // section, before any group.
+        let entries = self.tabs.iter().map(|t| (t, None)).chain(
             self.groups
                 .iter()
                 .flat_map(|g| g.tabs.iter().map(move |t| (t, Some(g)))),

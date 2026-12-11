@@ -12,7 +12,7 @@ url = "2"
 # the shared formatter must format identically in all three apps, so an unpinned dep floating forward
 # in only one repo would silently diverge `curator fmt` from its siblings. Bump in lockstep with
 # warden, lector, and config-core.
-config-core = { git = "https://github.com/Lockyc/config-core", rev = "431bc10c23dbd817781de92c921946f8211d0874" }
+config-core = { git = "https://github.com/Lockyc/config-core", rev = "8a7ce6e296d3a2fb339981814228dc4346947437" }
 # shell-core's zero-dep surface only (the `{window}:{within}` child-label scheme); same rev as
 # src-tauri's two entries.
-shell-core = { git = "https://github.com/Lockyc/shell-core", rev = "578ff7329d4fe20943fbb29368a37b99d7e89f13", default-features = false }
+shell-core = { git = "https://github.com/Lockyc/shell-core", rev = "a4e9541e93157539cf2fd63f28422629fbb86134", default-features = false }
