@@ -105,6 +105,8 @@ curator does not *yet* host browser/Safari web extensions or password-manager in
 
 ## Releases
 
+Every release or deploy reads [`docs/release-queue.md`](docs/release-queue.md) first and runs each entry it makes due.
+
 Every release gets a matching GitHub release — don't just push `main`. `main` tracks the latest release and stays a clean ancestor of `dev`; if a doc/chore commit landed straight on `main`, back-merge it first (`git merge origin/main` on `dev`) so `main` fast-forwards. To cut one:
 
 1. On `dev`, bump the version in `src-tauri/Cargo.toml` (the single source of version truth), refresh `Cargo.lock`, commit `chore(release): curator <v>`, and push `dev`.
