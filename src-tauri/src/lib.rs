@@ -658,6 +658,7 @@ pub(crate) fn refresh_window_menu(app: &tauri::AppHandle) {
     let mode = *state.tab_digit_keys.lock().unwrap();
     if let Ok(menu) = build_app_menu(app, mode, &entries) {
         let _ = app.set_menu(menu);
+        let _ = shell_core::menu::hide_aliases(app, &[]);
     }
 }
 
@@ -955,7 +956,7 @@ pub(crate) fn plan_reconcile(
     }
 }
 
-/// Build the full app menu: shell-core's App, Edit, Tab, Config and Window submenus, with
+/// Build the full app menu: shell-core's App, Edit, View, Tab, Config and Window submenus, with
 /// curator's Reload Tab / Reset All Tabs / Open Developer Tools as the Tab submenu's one app group.
 /// Rebuilt on every hot-reload (a `tab_digit_keys` flip, the Window submenu tracking the config)
 /// and whenever a window opens or closes.
@@ -972,6 +973,7 @@ fn build_app_menu<R: tauri::Runtime, M: Manager<R>>(
             app_name: "curator",
             windows: window_entries,
             toggle_sidebar: true,
+            cycle_digits: mode.is_cycle(),
         },
         env!("CARGO_PKG_VERSION"),
         env!("BUILD_GIT_SHA"),
@@ -989,13 +991,17 @@ fn build_app_menu<R: tauri::Runtime, M: Manager<R>>(
         manager,
         &spine,
         mode.is_cycle(),
+        &[],
         &[&[&reload_tab, &reset, &devtools]],
     )?;
+
+    let view_menu = shell_core::menu::build_view_menu(manager, &spine, &[])?;
 
     MenuBuilder::new(manager)
         .items(&[
             &spine.submenus[0], // App
             &spine.edit,
+            &view_menu,
             &tabs_menu,
             &spine.submenus[1], // Config
             &spine.submenus[2], // Window
@@ -1177,6 +1183,7 @@ pub fn run() {
             // Window submenu tracks windows.
             let menu = build_app_menu(app, cfg.tab_digit_keys, &entries)?;
             app.set_menu(menu)?;
+            shell_core::menu::hide_aliases(app.handle(), &[])?;
 
             let cfg_path = path.clone();
             app.on_menu_event(move |app, event| {
@@ -1186,7 +1193,7 @@ pub fn run() {
                 if shell_core::menu::handle_spine_event(id, &cfg_path) {
                     return;
                 }
-                // Tab ▸ Cycle Tabs: save the flip; the watcher's reload rebuilds the menu. muda
+                // Config ▸ Cycle Tabs: save the flip; the watcher's reload rebuilds the menu. muda
                 // already flipped the tick, so a failed write rebuilds to undo it.
                 if id == shell_core::menu::ids::TAB_DIGIT_CYCLE {
                     if let Err(e) = commands::toggle_tab_digit_keys(&cfg_path) {

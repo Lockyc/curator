@@ -709,7 +709,7 @@ pub fn reset_all_tabs(app: &AppHandle) -> Result<(), String> {
     reset_window_tabs(app, &wid)
 }
 
-/// Flips `tab_digit_keys` in the file (the Tab menu's Cycle Tabs toggle), seeding the starter
+/// Flips `tab_digit_keys` in the file (the Config menu's Cycle Tabs toggle), seeding the starter
 /// config first when there is none. The watcher's reload then applies it.
 pub fn toggle_tab_digit_keys(path: &std::path::Path) -> Result<(), String> {
     curator_config::write_default_config(path, DEFAULT_CONFIG).map_err(|e| e.to_string())?;
